@@ -1,0 +1,48 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>dbensmith/renovate-config",
+    "github>dbensmith/renovate-config:custom-managers"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"],
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "Pin digests for container images and GitHub Actions",
+      "matchManagers": ["dockerfile", "docker-compose", "github-actions"],
+      "pinDigests": true
+    },
+    {
+      "description": "Pin digests for Docker images tracked by custom regex managers",
+      "matchDatasources": ["docker"],
+      "pinDigests": true
+    },
+    {
+      "description": "Resolve OpenTofu providers and modules against registry.opentofu.org",
+      "matchDatasources": ["terraform-provider", "terraform-module"],
+      "registryUrls": ["https://registry.opentofu.org"]
+    },
+    {
+      "description": "Disable terraform required_version lookup (wrongly targets hashicorp/terraform)",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["required_version"],
+      "enabled": false
+    },
+    {
+      "description": "Require manual review for OpenTofu provider updates so multi-platform lockfile hashes stay in sync",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["required_provider", "provider"],
+      "groupName": "opentofu providers",
+      "automerge": false
+    },
+    {
+      "description": "Group non-major Ansible collection and role updates",
+      "matchManagers": ["ansible", "ansible-galaxy"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "ansible dependencies"
+    }
+  ]
+}

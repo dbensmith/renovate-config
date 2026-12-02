@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["customManagers:dockerfileVersions"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track comment-annotated version pins in YAML, TOML, Shell, PowerShell, template files, and Containerfiles",
+      "managerFilePatterns": [
+        "/\\.ya?ml(\\.tmpl)?$/",
+        "/\\.toml(\\.tmpl)?$/",
+        "/\\.sh(\\.tmpl)?$/",
+        "/\\.ps1(\\.tmpl)?$/",
+        "/(^|/)Containerfile(\\.[^/]+)?$/"
+      ],
+      "matchStrings": [
+        "^[ \\t]*#[ \\t]*renovate:[ \\t]*datasource=(?<datasource>\\S+)[ \\t]+depName=(?<depName>\\S+)(?:[ \\t]+packageName=(?<packageName>\\S+))?(?:[ \\t]+registryUrl=(?<registryUrl>\\S+))?(?:[ \\t]+versioning=(?<versioning>\\S+))?(?:[ \\t]+extractVersion=(?<extractVersion>\\S+))?[ \\t]*\\r?\\n[ \\t]*(?:(?:ARG|ENV|export)[ \\t]+)?(?:\\$?(?:[A-Za-z_][A-Za-z0-9_.-]*:)?[A-Za-z_][A-Za-z0-9_.-]*)[ \\t]*[:=][ \\t]*[\"']?(?<currentValue>[^\"'\\s#]+)[\"']?"
+      ],
+      "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}"
+    },
+    {
+      "customType": "regex",
+      "description": "Track commit-SHA pinned APM skill dependencies in apm.yml via git-refs",
+      "managerFilePatterns": ["/(^|/)apm\\.ya?ml$/"],
+      "matchStrings": [
+        "^[ \\t]*#[ \\t]*renovate:[ \\t]*datasource=(?<datasource>\\S+)[ \\t]+depName=(?<depName>\\S+)[ \\t]+packageName=(?<packageName>\\S+)[ \\t]+currentValue=(?<currentValue>\\S+)[ \\t]*\\r?\\n[ \\t]*-[ \\t]*\\S+#(?<currentDigest>[0-9a-f]{40})"
+      ]
+    }
+  ]
+}

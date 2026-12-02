@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>dbensmith/renovate-config",
+    "github>dbensmith/renovate-config:custom-managers"
+  ],
+  "mise": {
+    "managerFilePatterns": [
+      "/(^|/)dot_config/mise/[^/]*\\.toml(\\.tmpl)?$/",
+      "/(^|/)\\.mise\\.toml(\\.tmpl)?$/",
+      "/(^|/)mise\\.toml(\\.tmpl)?$/"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Pin GitHub Actions digests",
+      "matchManagers": ["github-actions"],
+      "pinDigests": true
+    },
+    {
+      "description": "Automerge non-breaking (>=1.0) minor updates",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^v?[1-9]\\d*\\./",
+      "groupName": "minor dependencies",
+      "groupSlug": "all-minor",
+      "automerge": true
+    },
+    {
+      "description": "Keep pre-1.0 minor updates manual",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^v?0\\./",
+      "groupName": "pre-1.0 minor dependencies",
+      "automerge": false
+    }
+  ]
+}

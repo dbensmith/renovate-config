@@ -1,0 +1,65 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits",
+    ":pinDigestsDisabled"
+  ],
+  "timezone": "America/Edmonton",
+  "schedule": ["before 6am on Monday"],
+  "minimumReleaseAge": "1 day",
+  "rebaseWhen": "conflicted",
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "lockFileMaintenance": {
+    "enabled": false
+  },
+  "osvVulnerabilityAlerts": true,
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/__tests__/**",
+    "**/test/**",
+    "**/tests/**",
+    "**/__fixtures__/**",
+    "**/fixtures/**",
+    "**/examples/**",
+    "**/.venv/**",
+    "**/venv/**"
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "groupName": "security updates",
+    "groupSlug": "security-updates",
+    "schedule": ["before 6am on Monday", "before 6am on Thursday"],
+    "automerge": true,
+    "dependencyDashboardApproval": false,
+    "labels": ["security"]
+  },
+  "packageRules": [
+    {
+      "description": "Group patch, pin, and digest updates into one weekly automerged PR",
+      "matchUpdateTypes": ["patch", "pin", "pinDigest", "digest"],
+      "groupName": "patch and digest dependencies",
+      "groupSlug": "all-patch-digest",
+      "automerge": true
+    },
+    {
+      "description": "Group minor updates into one weekly PR for review",
+      "matchUpdateTypes": ["minor"],
+      "groupName": "minor dependencies",
+      "groupSlug": "all-minor",
+      "automerge": false
+    },
+    {
+      "description": "Gate major updates behind Dependency Dashboard approval",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    }
+  ]
+}

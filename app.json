@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>dbensmith/renovate-config"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"],
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "Pin digests for container images and GitHub Actions",
+      "matchManagers": ["dockerfile", "docker-compose", "github-actions"],
+      "pinDigests": true
+    },
+    {
+      "description": "Automerge non-breaking (>=1.0) devDependencies minor updates",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^v?[1-9]\\d*\\./",
+      "groupName": "devDependencies minor",
+      "automerge": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "automerge": false,
+  "vulnerabilityAlerts": {
+    "automerge": false
+  },
+  "packageRules": [
+    {
+      "description": "Disable automerge across all updates in repositories without CI checks",
+      "matchPackageNames": ["*"],
+      "automerge": false
+    }
+  ]
+}
